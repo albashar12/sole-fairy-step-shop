@@ -420,6 +420,52 @@ footer{margin-top:76px;background:var(--burg-deep);color:#F7E9D2;border-top:3px 
   opacity:0;pointer-events:none;transition:all .3s;max-width:calc(100vw - 32px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* ===== chat assistant (trained agent, built-in brain) ===== */
+.chat-fab{position:fixed;right:20px;bottom:22px;z-index:66;display:flex;align-items:center;gap:9px;
+  background:var(--burg);color:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:13px 20px 13px 16px;
+  font-family:var(--head);font-weight:800;font-size:1.02rem;box-shadow:5px 5px 0 var(--ink);transform:rotate(-1deg);
+  transition:transform .12s,box-shadow .12s}
+.chat-fab:active{transform:rotate(-1deg) translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.chat-fab svg{width:22px;height:22px;flex:none}
+.chat-fab .fab-sub{display:block;font-family:var(--body);font-weight:700;font-size:.7rem;color:var(--gold-soft);line-height:1.1;text-align:left}
+.chat-panel{position:fixed;right:20px;bottom:22px;z-index:67;width:min(402px,calc(100vw - 24px));
+  height:min(620px,calc(100dvh - 44px));background:var(--cream);border:3px solid var(--ink);border-radius:26px;
+  box-shadow:8px 8px 0 var(--ink);display:none;flex-direction:column;overflow:hidden}
+.chat-panel.open{display:flex}
+.chat-head{display:flex;align-items:center;gap:11px;background:var(--burg);color:#fff;padding:14px 16px;border-bottom:3px solid var(--ink)}
+.chat-head .logo-mark{padding:4px 10px 2px;font-size:1rem;box-shadow:3px 3px 0 var(--gold)}
+.chat-head .ch-name{font-family:var(--head);font-weight:800;line-height:1.15;font-size:1.02rem}
+.chat-head .ch-sub{font-size:.8rem;font-weight:600;color:var(--gold-soft);line-height:1.25}
+.chat-head .ch-acts{margin-left:auto;display:flex;gap:8px;align-items:center}
+.chat-wa{display:flex;align-items:center;gap:6px;background:var(--wa);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem;
+  border:2.5px solid var(--ink);border-radius:999px;padding:7px 13px;box-shadow:3px 3px 0 var(--ink)}
+.chat-wa svg{width:16px;height:16px}
+.chat-msgs{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:10px;
+  background-image:radial-gradient(rgba(110,20,35,.07) 1.4px,transparent 1.6px);background-size:20px 20px}
+.msg{max-width:86%;padding:11px 15px;border:2.5px solid var(--ink);border-radius:19px;font-weight:500;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.msg.bot{background:#fff;border-bottom-left-radius:6px;box-shadow:4px 4px 0 rgba(43,33,28,.85);align-self:flex-start}
+.msg.user{background:var(--burg);color:#fff;border-bottom-right-radius:6px;box-shadow:4px 4px 0 var(--gold);align-self:flex-end}
+.msg.typing{display:flex;gap:5px;padding:15px 17px}
+.msg.typing i{width:8px;height:8px;border-radius:50%;background:var(--burg);animation:tp 1s infinite}
+.msg.typing i:nth-child(2){animation-delay:.15s}.msg.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-4px);opacity:1}}
+.msg-acts{display:flex;gap:8px;flex-wrap:wrap;align-self:flex-start;max-width:92%}
+.msg-acts button,.msg-acts a{background:var(--tan);color:var(--burg-deep);border:2.5px solid var(--ink);border-radius:999px;
+  padding:8px 16px;font-family:var(--head);font-weight:800;font-size:.92rem;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+.msg-acts button:active,.msg-acts a:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.msg-acts .act-wa{background:var(--wa);color:#fff}
+.chat-chips{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px 4px}
+.chat-chips button{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:7px 14px;font-weight:800;
+  font-size:.9rem;color:var(--burg-deep);box-shadow:3px 3px 0 rgba(43,33,28,.85)}
+.chat-chips button:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+.chat-input{display:flex;gap:9px;padding:12px 14px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-top:2.5px solid var(--ink);background:#fff}
+.chat-input input{flex:1;min-width:0;border:2.5px solid var(--ink);border-radius:999px;padding:12px 17px;background:var(--cream);font-weight:600;color:var(--ink);outline:none}
+.chat-input input:focus{box-shadow:3px 3px 0 var(--gold);background:#fff}
+.chat-send{width:52px;height:52px;flex:none;border-radius:50%;background:var(--burg);color:#fff;border:2.5px solid var(--ink);
+  box-shadow:3px 3px 0 var(--ink);display:grid;place-items:center}
+.chat-send svg{width:21px;height:21px}
+.chat-send:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+
 /* ===== responsive: phone first ===== */
 @media(max-width:1020px){
   .trust,.steps,.policy-grid{grid-template-columns:repeat(2,1fr)}
@@ -495,6 +541,11 @@ footer{margin-top:76px;background:var(--burg-deep);color:#F7E9D2;border-top:3px 
   .qv-body{padding:22px 19px}
   .foot-word{white-space:normal}
   .toast{bottom:calc(102px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  /* chat sits above the sticky order bar, never covering it */
+  .chat-fab{right:14px;bottom:calc(102px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:11px 17px 11px 14px}
+  .chat-panel{right:12px;left:12px;width:auto;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    height:min(560px,calc(100dvh - 210px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))))}
+  .chat-input{padding-bottom:12px}
   /* phone first screen: boot + price visible without scrolling */
   nav.cats{display:none}
   .head{gap:8px;padding:8px 0}
@@ -523,7 +574,7 @@ footer{margin-top:76px;background:var(--burg-deep);color:#F7E9D2;border-top:3px 
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .ticker-track,.st-off,.st-size{animation:none}
+  .ticker-track,.st-off,.st-size,.msg.typing i{animation:none}
   .rv{transform:none;transition:none}
   .sizes.shake{animation:none}
   *{transition-duration:.01ms!important}
@@ -566,6 +617,7 @@ footer{margin-top:76px;background:var(--burg-deep);color:#F7E9D2;border-top:3px 
       <a href="#policy">ডেলিভারি ও রিটার্ন</a>
       <a href="#faq">সাধারণ প্রশ্ন</a>
       <a href="#track">অর্ডার ট্র্যাক</a>
+      <a href="#" data-open-chat>চ্যাট করুন</a>
     </div>
   </nav>
 </header>
@@ -920,6 +972,7 @@ footer{margin-top:76px;background:var(--burg-deep);color:#F7E9D2;border-top:3px 
           <a href="#policy">ডেলিভারি ও রিটার্ন</a>
           <a href="#faq">সাধারণ প্রশ্ন</a>
           <a href="https://size.sole-fairy-step.workers.dev/" target="_blank" rel="noopener">ফ্রি ফুট স্ক্যানার</a>
+          <a href="#" data-open-chat>চ্যাটে জিজ্ঞেস করুন</a>
           <a href="https://wa.me/8801825927172" target="_blank" rel="noopener">WhatsApp: 01825927172</a>
           <a href="tel:+8801825927172">কল: 01825927172</a>
         </nav>
@@ -1046,6 +1099,41 @@ footer{margin-top:76px;background:var(--burg-deep);color:#F7E9D2;border-top:3px 
   </div>
 </div>
 
+<!-- chat assistant: trained agent, built-in brain (no API key, no server) -->
+<button type="button" class="chat-fab" id="chatFab" aria-haspopup="dialog" aria-expanded="false" aria-label="চ্যাট করুন — দাম, সাইজ, ডেলিভারি জিজ্ঞেস করুন">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  <span>চ্যাট করুন<span class="fab-sub">দাম · সাইজ · ডেলিভারি</span></span>
+</button>
+<section class="chat-panel" id="chatPanel" role="dialog" aria-modal="false" aria-label="Sole Fairy Step চ্যাট সহায়ক">
+  <div class="chat-head">
+    <span class="logo-mark" aria-hidden="true">SF</span>
+    <div>
+      <div class="ch-name">Sole Fairy Step সহায়ক</div>
+      <div class="ch-sub">দাম · সাইজ · ডেলিভারি</div>
+    </div>
+    <div class="ch-acts">
+      <a class="chat-wa" id="chatWa" href="https://wa.me/8801825927172" target="_blank" rel="noopener" aria-label="WhatsApp-এ চ্যাট করুন">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        WhatsApp</a>
+      <button type="button" class="x-btn" id="chatClose" aria-label="চ্যাট বন্ধ করুন">✕</button>
+    </div>
+  </div>
+  <div class="chat-msgs" id="chatMsgs" role="log" aria-live="polite" aria-label="চ্যাটের বার্তা"></div>
+  <div class="chat-chips" id="chatChips" aria-label="সাধারণ প্রশ্ন">
+    <button type="button">দাম কত?</button>
+    <button type="button">সাইজ কত আছে?</button>
+    <button type="button">ডেলিভারি চার্জ?</button>
+    <button type="button">ক্যাশ অন ডেলিভারি আছে?</button>
+    <button type="button">কীভাবে অর্ডার করব?</button>
+  </div>
+  <form class="chat-input" id="chatForm">
+    <input id="chatText" type="text" autocomplete="off" placeholder="এখানে লিখুন… যেমন: dam koto" aria-label="আপনার প্রশ্ন লিখুন">
+    <button type="submit" class="chat-send" aria-label="পাঠান">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+    </button>
+  </form>
+</section>
+
 <div class="toast" id="toast" role="status"></div>
 <script>
 (function(){
@@ -1067,7 +1155,17 @@ footer{margin-top:76px;background:var(--burg-deep);color:#F7E9D2;border-top:3px 
       price: 1950,
       oldPrice: 2250,
       inStock: true,
-      sizes: [36, 37, 38, 39, 40, 41]
+      sizes: [36, 37, 38, 39, 40, 41],
+      sizeGuide: [   // payer doirgho cm -> size (chat agent-o ekhan thekei bole)
+        { size: 36, min: 22.5, max: 23.0 }, { size: 37, min: 23.1, max: 23.7 },
+        { size: 38, min: 23.8, max: 24.3 }, { size: 39, min: 24.4, max: 25.0 },
+        { size: 40, min: 25.1, max: 25.7 }, { size: 41, min: 25.8, max: 26.3 }
+      ]
+    },
+    agent: {           // chat sahayoker niyom (settings file diye bodlano jay)
+      greeting: "",
+      allowDiscount: false,   // true na hole agent nije theke char dibe na
+      discountNote: ""
     }
   };
   var PRICE = SHOP_CONFIG.product.price, WA = SHOP_CONFIG.whatsapp;
@@ -1224,7 +1322,13 @@ footer{margin-top:76px;background:var(--burg-deep);color:#F7E9D2;border-top:3px 
   }
 
   /* ---- size (card + quick view stay in sync, none pre-selected) ---- */
-  var sizeBtns = Array.prototype.slice.call(document.querySelectorAll("#sizes button, #qvSizes button"));
+  var sizeBtns = [];
+  function bindSizeButtons(){
+    sizeBtns = Array.prototype.slice.call(document.querySelectorAll("#sizes button, #qvSizes button"));
+    sizeBtns.forEach(function(b){
+      b.addEventListener("click", function(){ setSize(b.getAttribute("data-size")); });
+    });
+  }
   function setSize(size){
     state.size = size;
     sizeBtns.forEach(function(x){
@@ -1238,7 +1342,7 @@ footer{margin-top:76px;background:var(--burg-deep);color:#F7E9D2;border-top:3px 
     $("qvSizeErr").classList.remove("show");
     render();
   }
-  sizeBtns.forEach(function(b){ b.addEventListener("click", function(){ setSize(b.getAttribute("data-size")); }); });
+  bindSizeButtons();
   function requireSize(fromQv){
     if (state.size) return true;
     if (fromQv) {
@@ -1535,6 +1639,627 @@ footer{margin-top:76px;background:var(--burg-deep);color:#F7E9D2;border-top:3px 
     Array.prototype.forEach.call(rv, function(el){ io.observe(el); });
   } else {
     Array.prototype.forEach.call(rv, function(el){ el.classList.add("in"); });
+  }
+
+  /* ============================================================
+     CHAT ASSISTANT — trained customer agent, adapted to this shop.
+     Built-in rule brain only: no API key, no server, no SQL.
+     Training rules: match customer's language (Bangla/Banglish/
+     English), warm short replies + helpful follow-up, angry
+     customer = restate + sincere apology + what will be done
+     (never "calm down"/"our rule"/blame, no cheerful greeting),
+     bargaining = polite, no unauthorised discount, messy spelling
+     understood, confused customer helped step-by-step, unknown
+     info admitted honestly + WhatsApp handoff (never invented),
+     never confirms an order itself, no pressure when interest lost.
+     All prices/sizes/charges read from SHOP_CONFIG at reply time.
+     ============================================================ */
+  var chatCtx = { size: null, qty: 1, area: null, opened: false };
+  function cfgSizes(){ return SHOP_CONFIG.product.sizes; }
+  function sizeRangeText(){ var s = cfgSizes(); return s[0] + "–" + s[s.length - 1]; }
+  function offPct(){
+    var p = SHOP_CONFIG.product;
+    return p.oldPrice > p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
+  }
+  function money(n, lang){ return lang === "bn" ? fmt(n) : n.toLocaleString("en-IN") + " taka"; }
+  function phoneDisplay(){ return WA.indexOf("88") === 0 ? WA.slice(2) : WA; }
+  function detectLang(t){
+    if (/[\u0980-\u09FF]/.test(t)) return "bn";
+    var en = ["price","delivery","size","order","discount","available","how","what","please","thank","hello","cash","return","colour","color","stock","address","material"];
+    var bg = ["koto","ache","lagbe","kinbo","dam","chai","hobe","kivabe","dhaka","dhakar","baire","vitore","den","na","ki","amar","apnar","salam","valo","bhalo","jora","pa","rong","kalo","kobe","pabo","ashbe","asbe","korbo","bolun","janale","mille"];
+    var words = t.toLowerCase().replace(/[^a-z\s]/g, " ").split(/\s+/);
+    var e = 0, b = 0;
+    words.forEach(function(w){ if (en.indexOf(w) > -1) e++; if (bg.indexOf(w) > -1) b++; });
+    return (e > 0 && b === 0) ? "en" : "bg";
+  }
+  function norm(t){
+    var bnDigits = "০১২৩৪৫৬৭৮৯";
+    return t.replace(/[০-৯]/g, function(d){ return bnDigits.indexOf(d); })
+      .toLowerCase().replace(/\s+/g, " ").trim();
+  }
+  function has(t, list){ return list.some(function(w){ return t.indexOf(w) > -1; }); }
+  function R(lang, bn, bg, en){ return lang === "bn" ? bn : (lang === "en" ? en : bg); }
+  function actLabels(lang){
+    return {
+      order: R(lang, "অর্ডার ফর্মে যান", "Order form-e jan", "Go to order form"),
+      wa: R(lang, "WhatsApp-এ পাঠান", "WhatsApp-e pathan", "Send on WhatsApp"),
+      waAsk: R(lang, "WhatsApp-এ জিজ্ঞেস করুন", "WhatsApp-e jiggesh korun", "Ask on WhatsApp"),
+      size: R(lang, "সাইজ বেছে নিন", "Size bechhe nin", "Choose size"),
+      scanner: R(lang, "ফ্রি ফুট স্ক্যানার", "Free foot scanner", "Free foot scanner"),
+      call: R(lang, "কল করুন", "Call korun", "Call us"),
+      track: R(lang, "অর্ডার ট্র্যাক করুন", "Order track korun", "Track order")
+    };
+  }
+  function waLink(text){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); }
+
+  function agentReply(raw){
+    var t = norm(raw), lang = detectLang(raw), L = actLabels(lang);
+    var p = SHOP_CONFIG.product, del = SHOP_CONFIG.delivery;
+    var sizesTxt = cfgSizes().join(", ");
+    var greeted = has(t, ["salam", "assalamu", "সালাম", "আসসালামু"]);
+    var prefix = greeted ? R(lang, "ওয়ালাইকুম আসসালাম! ", "Walaikum assalam! ", "Walaikum assalam! ") : "";
+
+    /* --- parse size / qty / area / cm from the message --- */
+    var cmMatch = t.match(/(\d{2}(?:\.\d)?)\s*(cm|সেমি|cent)/) ||
+      (has(t, ["pa ", "পা", "foot"]) ? t.match(/(\d{2}\.\d)/) : null);
+    var cm = cmMatch ? parseFloat(cmMatch[1]) : null;
+    if (cm && (cm < 18 || cm > 32)) cm = null;
+    var sizeMatch = t.match(/\b(3[0-9]|4[0-5])\b/);
+    var askedSize = (!cm && sizeMatch) ? parseInt(sizeMatch[1], 10) : null;
+    var qtyMatch = t.match(/(\d+)\s*(jora|জোড়া|pair|ta\b|টা)/) ||
+      (has(t, ["dui jora", "দুই জোড়া", "2 jora"]) ? [null, "2"] : null);
+    var qty = qtyMatch ? Math.max(1, Math.min(10, parseInt(qtyMatch[1], 10))) : null;
+    var area = has(t, ["baire", "outside", "বাইরে"]) ? "outside"
+      : has(t, ["vitore", "bhitore", "inside", "ভিতরে", "ভেতরে"]) ? "inside" : null;
+    if (qty) chatCtx.qty = qty;
+    if (area) chatCtx.area = area;
+
+    function syncPage(){
+      if (chatCtx.size && cfgSizes().indexOf(chatCtx.size) > -1) setSize(String(chatCtx.size));
+      if (qty) { state.qty = qty; }
+      if (area && state.area !== area) {
+        var btn = document.querySelector("[data-area-toggle] button[data-area='" + area + "']");
+        if (btn) btn.click();
+      }
+      render();
+    }
+    function totalText(q, a){
+      var sub = PRICE * q, charge = del[a];
+      return { sub: sub, charge: charge, grand: sub + charge };
+    }
+    function orderActions(){
+      var waText = chatCtx.size ? orderText(null)
+        : R(lang, "আসসালামু আলাইকুম, আমি Sole Fairy Step-এর লেডিস বুটটি অর্ডার করতে চাই।",
+                  "Assalamu alaikum, ami Sole Fairy Step-er ladies boot-ti order korte chai.",
+                  "Hello, I would like to order the ladies boot from Sole Fairy Step.");
+      return [{ label: L.order, kind: "order" }, { label: L.wa, kind: "wa", href: waLink(waText) }];
+    }
+    function unknownReply(whatBn, whatBg, whatEn){
+      var q = R(lang, "আসসালামু আলাইকুম, আমার একটা প্রশ্ন ছিল: ", "Assalamu alaikum, amar ekta proshno chhilo: ", "Hello, I have a question: ") + raw;
+      return { text: prefix + R(lang,
+        whatBn + " WhatsApp-এ (" + phoneDisplay() + ") জিজ্ঞেস করলে সরাসরি জেনে যাবেন। অন্য কিছু জানতে চাইলে বলুন — দাম, সাইজ, ডেলিভারি আমি বলে দিচ্ছি।",
+        whatBg + " WhatsApp-e (" + phoneDisplay() + ") jiggesh korle sorasori jene jaben. Onno kichu jante chaile bolun — dam, size, delivery ami bole dicchi.",
+        whatEn + " Please ask on WhatsApp (" + phoneDisplay() + ") for a direct answer. Anything else — price, sizes, delivery — I can tell you right away."),
+        actions: [{ label: L.waAsk, kind: "wa", href: waLink(q) }] };
+    }
+
+    /* 1) angry / complaint — de-escalate first, no cheerful greeting */
+    if (has(t, ["kharap", "baje", "faltu", "cheat", "thok", "fraud", "protarona", "ashe nai", "ase nai",
+        "pai nai", "paini", "nosto", "chera", "taka ferot", "worst", "scam", "😡", "🤬",
+        "খারাপ", "বাজে", "ঠক", "প্রতারণা", "আসে নাই", "পাই নাই", "নষ্ট", "ছেঁড়া", "টাকা ফেরত", "রাগ"])) {
+      return { text: R(lang,
+        "আপনার কষ্টটা বুঝতে পারছি, এমন অভিজ্ঞতার জন্য সত্যিই দুঃখিত। আপনি যা বললেন, সেটার ঠিকমতো সমাধান হওয়া উচিত। বিষয়টা গুরুত্ব দিয়ে দেখার জন্য WhatsApp-এ (" + phoneDisplay() + ") মেসেজ দিন বা কল করুন — দায়িত্বশীল কেউ সরাসরি দেখে দেবেন। ওখানে অর্ডারের তথ্যটা জানালে তারা যাচাই করে দ্রুত জানিয়ে দেবেন।",
+        "Apnar koshtota bujhte parchi, emon obhiggotar jonno sottyi dukkhito. Apni ja bollen, setar thikmoto somadhan howa uchit. Bishoyta gurutto diye dekhar jonno WhatsApp-e (" + phoneDisplay() + ") message din ba call korun — dayittoshil keu sorasori dekhe deben. Okhane order-er totthota janale tara jachai kore druto janiye deben.",
+        "I understand your frustration, and I'm truly sorry for this experience. What you described deserves a proper resolution. Please message or call us on WhatsApp (" + phoneDisplay() + ") — someone responsible will look into it directly. Share your order details there and they will check and get back to you quickly."),
+        actions: [{ label: L.wa, kind: "wa", href: waLink(R(lang, "আসসালামু আলাইকুম, আমার অর্ডার নিয়ে একটা সমস্যা হয়েছে: ", "Assalamu alaikum, amar order niye ekta somossa hoyeche: ", "Hello, I have a problem with my order: ") + raw) },
+                  { label: L.call, kind: "call" }] };
+    }
+
+    /* 2) confused / needs patient step-by-step help */
+    if (has(t, ["bujhlam na", "bujhi nai", "bujte par", "bujhte par", "বুঝলাম না", "বুঝি নাই", "বুঝতে পার"])) {
+      return { text: prefix + R(lang,
+        "কোনো সমস্যা নেই, আমি ধীরে ধীরে বুঝিয়ে দিচ্ছি। ১) প্রথমে আপনার সাইজটা বেছে নিন (সাইজ " + sizeRangeText() + " আছে)। ২) তারপর নাম, ফোন নম্বর আর ঠিকানা দিয়ে অর্ডার পাঠান। ৩) আমরা ফোন করে নিশ্চিত করব। ৪) প্রোডাক্ট হাতে পেয়ে দেখে তারপর টাকা দেবেন — আগে কোনো টাকা নয়। কোন ধাপটা থেকে শুরু করব, সাইজ বাছা থেকে?",
+        "Kono somossa nai, ami dhire dhire bujhiye dicchi. 1) Prothome apnar size-ta bechhe nin (size " + sizeRangeText() + " ache). 2) Tarpor nam, phone number ar thikana diye order pathan. 3) Amra phone kore nishchit korbo. 4) Product hate peye dekhe tarpor taka deben — age kono taka noy. Kon dhap-ta theke shuru korbo, size bachha theke?",
+        "No problem at all, let me explain slowly. 1) First choose your size (sizes " + sizeRangeText() + " available). 2) Then send your name, phone number and address to order. 3) We will call to confirm. 4) You pay only after receiving and checking the product — no advance payment. Shall we start with choosing your size?"),
+        actions: [{ label: L.size, kind: "size" }, { label: L.order, kind: "order" }] };
+    }
+
+    /* 3) bargaining / discount pressure — polite, no unauthorised discount */
+    if (has(t, ["discount", "koman", "komano", "kom hobe", "kom rakhen", "char den", "char hobe",
+        "dam beshi", "dam besi", "last price", "final price", "offer", "student", "budget",
+        "ছাড়", "কমান", "কম হবে", "কম রাখ", "দাম বেশি", "অফার", "বাজেট"])) {
+      if (SHOP_CONFIG.agent.allowDiscount && SHOP_CONFIG.agent.discountNote) {
+        return { text: prefix + SHOP_CONFIG.agent.discountNote + " " + R(lang,
+          "আপনার সাইজটা বলুন, মোট হিসাবটা সাজিয়ে দিই।",
+          "Apnar size-ta bolun, mot hisabta sajiye dii.",
+          "Tell me your size and I'll work out the total."),
+          actions: orderActions() };
+      }
+      var hard = has(t, ["naile", "na hole", "kinbo na", "নাইলে", "না হলে", "কিনব না"]);
+      return { text: prefix + R(lang,
+        "বুঝতে পারছি, দামটা নিয়ে ভাবছেন। এখন " + money(p.oldPrice, lang) + " থেকে কমে " + money(PRICE, lang) + "-এ আছে (" + offPct() + "% ছাড়), এর বেশি ছাড় আমি নিজে থেকে দিতে পারছি না। তবে আগে কোনো টাকা লাগবে না — হাতে পেয়ে মান যাচাই করে তারপর টাকা দেবেন, আর কথার সাথে মিল না হলে রিটার্নও করা যাবে।" +
+          (hard ? " না নিলেও কোনো সমস্যা নেই, চাপ দেব না।" : "") + " এই দামে নিতে চাইলে আপনার সাইজটা বলুন, ডেলিভারিসহ মোট হিসাবটা বলে দিই।",
+        "Bujhte parchi, damta niye bhabchen. Ekhon " + money(p.oldPrice, lang) + " theke kome " + money(PRICE, lang) + "-e ache (" + offPct() + "% char), er beshi char ami nije theke dite parchi na. Tobe age kono taka lagbe na — hate peye man jachai kore tarpor taka deben, ar kothar sathe mil na hole return-o kora jabe." +
+          (hard ? " Na nileo kono somossa nai, chap debo na." : "") + " Ei dame nite chaile apnar size-ta bolun, delivery-soho mot hisabta bole dii.",
+        "I understand you're thinking about the price. It's currently " + money(PRICE, lang) + ", down from " + money(p.oldPrice, lang) + " (" + offPct() + "% off), and I can't offer a further discount on my own. But there's no advance payment — you check the quality first, then pay, and if it's not as described you can return it." +
+          (hard ? " No pressure at all if you decide not to buy." : "") + " If you'd like it at this price, tell me your size and I'll calculate the total with delivery."),
+        actions: [{ label: L.size, kind: "size" }] };
+    }
+
+    /* 4) advance / COD suspicion */
+    if (has(t, ["advance", "agam", "bkash", "nagad", "age taka", "age payment", "cod", "cash on",
+        "ক্যাশ অন", "অগ্রিম", "আগে টাকা", "বিকাশ", "নগদ"])) {
+      return { text: prefix + R(lang,
+        "হ্যাঁ, ক্যাশ অন ডেলিভারি আছে — কোনো অগ্রিম টাকা লাগবে না। প্রোডাক্ট হাতে পেয়ে মান যাচাই করে তারপর টাকা দেবেন। নিশ্চিন্তে অর্ডার করতে পারেন। আপনার সাইজ কত? বললে মোট হিসাবটা বলে দিই।",
+        "Ha, cash on delivery ache — kono ogrim taka lagbe na. product hate peye man jachai kore tarpor taka deben. Nishchinte order korte paren. Apnar size koto? Bolle mot hisabta bole dii.",
+        "Yes, cash on delivery is available — no advance payment needed. you receive the product, check the quality, then pay. You can order with confidence. What's your size? I'll calculate the total for you."),
+        actions: orderActions() };
+    }
+
+    /* 5) foot length cm -> size */
+    if (cm) {
+      var hit = null;
+      (p.sizeGuide || []).forEach(function(g){ if (cm >= g.min && cm <= g.max) hit = g; });
+      if (!hit && p.sizeGuide && p.sizeGuide.length) {
+        hit = cm < p.sizeGuide[0].min ? p.sizeGuide[0] : p.sizeGuide[p.sizeGuide.length - 1];
+      }
+      if (hit && cfgSizes().indexOf(hit.size) > -1) {
+        chatCtx.size = hit.size; syncPage();
+        return { text: prefix + R(lang,
+          "পায়ের দৈর্ঘ্য " + cm + " সেমি হলে সাইজ " + hit.size + " ঠিক হবে। নিশ্চিত হতে ফ্রি ফুট স্ক্যানারে মেপেও নিতে পারেন। সাইজ " + hit.size + " দিয়ে অর্ডার করবেন? দাম " + money(PRICE, lang) + ", ক্যাশ অন ডেলিভারি।",
+          "Payer doirgho " + cm + " cm hole size " + hit.size + " thik hobe. Nishchit hote free foot scanner-e mepeo nite paren. Size " + hit.size + " diye order korben? Dam " + money(PRICE, lang) + ", cash on delivery.",
+          "For a foot length of " + cm + " cm, size " + hit.size + " should fit. You can also measure with our free foot scanner to be sure. Would you like to order size " + hit.size + "? It's " + money(PRICE, lang) + ", cash on delivery."),
+          actions: [{ label: L.scanner, kind: "scanner" }].concat(orderActions()) };
+      }
+      return { text: prefix + R(lang,
+        "আপনার পায়ের মাপ অনুযায়ী সাইজ " + sizeRangeText() + "-এর মধ্যে পড়ছে না মনে হচ্ছে। ফ্রি ফুট স্ক্যানারে মেপে দেখুন, অথবা WhatsApp-এ জানান — আমরা সাহায্য করব।",
+        "Apnar payer map onujayi size " + sizeRangeText() + "-er moddhe porchhe na mone hocche. Free foot scanner-e mepe dekhun, othoba WhatsApp-e janan — amra sahajjo korbo.",
+        "Your foot measurement seems to fall outside sizes " + sizeRangeText() + ". Please try the free foot scanner, or ask us on WhatsApp — we'll help."),
+        actions: [{ label: L.scanner, kind: "scanner" }, { label: L.waAsk, kind: "wa", href: waLink(raw) }] };
+    }
+
+    var orderWords = has(t, ["order", "kinbo", "kinte chai", "nite chai", "nibo", "অর্ডার", "কিনব", "কিনতে চাই", "নিতে চাই", "নিব"]);
+
+    /* 6) total calculation */
+    if (has(t, ["mot koto", "total", "shob miliye", "sob miliye", "মোট", "সর্বমোট", "সব মিলিয়ে"]) ||
+        (qty && (area || has(t, ["koto", "কত"])))) {
+      var q = qty || chatCtx.qty || 1;
+      if (area || chatCtx.area) {
+        var a = area || chatCtx.area, tt = totalText(q, a);
+        syncPage();
+        return { text: prefix + R(lang,
+          q + " জোড়া বুটের দাম " + money(tt.sub, lang) + " + ডেলিভারি চার্জ (" + (a === "inside" ? "ঢাকার ভিতরে" : "ঢাকার বাইরে") + ") " + money(tt.charge, lang) + " = সর্বমোট " + money(tt.grand, lang) + "। ক্যাশ অন ডেলিভারি, আগে টাকা নয়। অর্ডার করবেন?",
+          q + " jora boot-er dam " + money(tt.sub, lang) + " + delivery charge (" + (a === "inside" ? "dhakar vitore" : "dhakar baire") + ") " + money(tt.charge, lang) + " = sorbomot " + money(tt.grand, lang) + ". Cash on delivery, age taka noy. Order korben?",
+          q + " pair(s) at " + money(tt.sub, lang) + " + delivery (" + (a === "inside" ? "inside Dhaka" : "outside Dhaka") + ") " + money(tt.charge, lang) + " = total " + money(tt.grand, lang) + ". Cash on delivery, no advance. Would you like to order?"),
+          actions: orderActions() };
+      }
+      var ti = totalText(q, "inside"), to = totalText(q, "outside");
+      return { text: prefix + R(lang,
+        q + " জোড়ার দাম " + money(ti.sub, lang) + "। ঢাকার ভিতরে ডেলিভারিসহ মোট " + money(ti.grand, lang) + ", ঢাকার বাইরে মোট " + money(to.grand, lang) + "। আপনার ডেলিভারি ঢাকার ভিতরে নাকি বাইরে?",
+        q + " jorar dam " + money(ti.sub, lang) + ". Dhakar vitore delivery-soho mot " + money(ti.grand, lang) + ", dhakar baire mot " + money(to.grand, lang) + ". Apnar delivery dhakar vitore naki baire?",
+        q + " pair(s) cost " + money(ti.sub, lang) + ". With delivery it's " + money(ti.grand, lang) + " inside Dhaka and " + money(to.grand, lang) + " outside. Is your delivery inside or outside Dhaka?"),
+        actions: orderActions() };
+    }
+
+    /* 7) delivery time — unknown, never promise a date */
+    if (has(t, ["kobe pabo", "koy din", "koydin", "delivery time", "kobe ashbe", "kobe asbe",
+        "কবে পাব", "কয় দিন", "কয়দিন", "কবে আসবে", "ডেলিভারি পেতে"])) {
+      return unknownReply("ডেলিভারি পেতে ঠিক কতদিন লাগবে, সেটা আমি নিশ্চিত করে বলতে পারছি না — ভুল আশ্বাস দিতে চাই না। অর্ডারের পর ফোনে কনফার্ম করার সময় জেনে নিতে পারবেন।",
+        "Delivery pete thik koydin lagbe, seta ami nishchit kore bolte parchi na — bhul ashwash dite chai na. Order-er por phone-e confirm korar somoy jene nite parben.",
+        "I can't say exactly how many days delivery will take, and I don't want to give false assurance. You can confirm the timing when we call to confirm your order.");
+    }
+
+    /* 8) order tracking */
+    if (has(t, ["track", "order number", "order no", "ট্র্যাক", "অর্ডার নম্বর"])) {
+      return { text: prefix + R(lang,
+        "অর্ডারের অবস্থা জানতে পেজের নিচে 'অর্ডার ট্র্যাক করুন' অংশে অর্ডার নম্বর ও ফোন নম্বর দিন, অথবা WhatsApp-এ (" + phoneDisplay() + ") জানান — আমরা অবস্থা জানিয়ে দেব।",
+        "Order-er obostha jante page-er niche 'Order Track' ongshe order number o phone number din, othoba WhatsApp-e (" + phoneDisplay() + ") janan — amra obostha janiye debo.",
+        "To check your order status, use the 'Track order' section on this page with your order and phone numbers, or ask us on WhatsApp (" + phoneDisplay() + ") — we'll update you."),
+        actions: [{ label: L.track, kind: "track" }, { label: L.waAsk, kind: "wa", href: waLink(raw) }] };
+    }
+
+    /* 9) return / exchange */
+    if (has(t, ["return", "ferot", "bodli", "exchange", "size na mille", "রিটার্ন", "ফেরত", "বদলি", "সাইজ না মিললে"])) {
+      return { text: prefix + R(lang,
+        "ডেলিভারির সময় প্রোডাক্ট হাতে পেয়ে মান যাচাই করে তারপর টাকা দেবেন। যা বলা হয়েছে তার সাথে মিল না হলে রিটার্ন করা যাবে। সাইজ নিয়ে সমস্যা হলে WhatsApp-এ জানালে আমরা সাহায্য করব। অর্ডারের আগে সাইজটা নিশ্চিত করে নিলে ভালো হয় — আপনার পায়ের মাপ জানা আছে?",
+        "Delivery-r somoy product hate peye man jachai kore tarpor taka deben. Ja bola hoyeche tar sathe mil na hole return kora jabe. Size niye somossa hole WhatsApp-e janale amra sahajjo korbo. Order-er age size-ta nishchit kore nile valo hoy — apnar payer map jana ache?",
+        "You check the product at delivery before paying. If it's not as described, you can return it. If there's a size problem, message us on WhatsApp and we'll help. It's best to confirm your size before ordering — do you know your foot measurement?"),
+        actions: [{ label: L.scanner, kind: "scanner" }, { label: L.waAsk, kind: "wa", href: waLink(raw) }] };
+    }
+
+    /* 10) unknown specs — honest, no inventing */
+    if (has(t, ["material", "leather", "chamra", "heel koto", "inch", "sole", "waterproof", "weight", "ojon",
+        "ম্যাটেরিয়াল", "চামড়া", "হিল কত", "ইঞ্চি", "ওজন", "ওয়াটারপ্রুফ"])) {
+      return unknownReply("বুটটার এই বিবরণটা আমার কাছে নিশ্চিতভাবে নেই, ভুল বলতে চাই না।",
+        "Boot-tar ei biboronta amar kache nishchit bhabe nai, bhul bolte chai na.",
+        "I don't have that detail about the boot confirmed, and I don't want to guess.");
+    }
+
+    /* 11) colour */
+    if (has(t, ["rong", "color", "colour", "kalo", "রঙ", "রং", "কালো"])) {
+      return { text: prefix + R(lang,
+        "বুটটার রঙ " + p.colour + " — ছবিতে যেমন দেখছেন তেমনই। অন্য রঙ এই মুহূর্তে নেই। সাইজ " + sizeRangeText() + " আছে, আপনার সাইজ কত?",
+        "Boot-tar rong " + p.colour + " — chhobite jemon dekhchen temon-i. Onno rong ei muhurte nai. Size " + sizeRangeText() + " ache, apnar size koto?",
+        "The boot's colour is " + p.colour + " — exactly as shown in the photos. No other colour is available right now. Sizes " + sizeRangeText() + " are available; what's your size?"),
+        actions: [{ label: L.size, kind: "size" }] };
+    }
+
+    /* 12) specific size availability (or order with size) */
+    if (askedSize && !orderWords) {
+      if (cfgSizes().indexOf(askedSize) > -1) {
+        chatCtx.size = askedSize; syncPage();
+        var gi = totalText(1, "inside").grand, go = totalText(1, "outside").grand;
+        return { text: prefix + R(lang,
+          (p.inStock ? "হ্যাঁ, সাইজ " + askedSize + " আছে।" : "দুঃখিত, এই মুহূর্তে স্টক শেষ।") +
+          " দাম " + money(PRICE, lang) + "। ঢাকার ভিতরে ডেলিভারিসহ মোট " + money(gi, lang) + ", বাইরে " + money(go, lang) + "। ক্যাশ অন ডেলিভারি — অর্ডার করবেন?",
+          (p.inStock ? "Ha, size " + askedSize + " ache." : "Dukkhito, ei muhurte stock sesh.") +
+          " Dam " + money(PRICE, lang) + ". Dhakar vitore delivery-soho mot " + money(gi, lang) + ", baire " + money(go, lang) + ". Cash on delivery — order korben?",
+          (p.inStock ? "Yes, size " + askedSize + " is available." : "Sorry, it's out of stock right now.") +
+          " Price " + money(PRICE, lang) + ". Total with delivery: " + money(gi, lang) + " inside Dhaka, " + money(go, lang) + " outside. Cash on delivery — would you like to order?"),
+          actions: orderActions() };
+      }
+      return { text: prefix + R(lang,
+        "দুঃখিত, সাইজ " + askedSize + " নেই। আমাদের সাইজ আছে " + sizesTxt + "। পায়ের মাপ সেমিতে জানালে কোন সাইজটা ঠিক হবে বলে দিচ্ছি, অথবা ফ্রি ফুট স্ক্যানারে মেপে নিন।",
+        "Dukkhito, size " + askedSize + " nai. Amader size ache " + sizesTxt + ". Payer map cm-e janale kon size-ta thik hobe bole dicchi, othoba free foot scanner-e mepe nin.",
+        "Sorry, size " + askedSize + " isn't available. Our sizes are " + sizesTxt + ". Tell me your foot length in cm and I'll suggest the right size, or try the free foot scanner."),
+        actions: [{ label: L.scanner, kind: "scanner" }] };
+    }
+
+    /* 13) sizes in general / scanner help */
+    if (!orderWords && has(t, ["size", "saiz", "সাইজ", "scanner", "mapbo", "pa map", "স্ক্যানার", "মাপব", "পা মাপ"])) {
+      return { text: prefix + R(lang,
+        "সাইজ আছে " + sizesTxt + "। পায়ের দৈর্ঘ্য মেপে বেছে নিন — যেমন 24.4–25.0 সেমি হলে সাইজ 39। মাপ জানা না থাকলে ফ্রি ফুট স্ক্যানারে মেপে নিন, অথবা আমাকে সেমিতে মাপটা বলুন, সাইজ বলে দিচ্ছি। আপনার পায়ের মাপ কত?",
+        "Size ache " + sizesTxt + ". Payer doirgho mepe bechhe nin — jemon 24.4–25.0 cm hole size 39. Map jana na thakle free foot scanner-e mepe nin, othoba amake cm-e mapta bolun, size bole dicchi. Apnar payer map koto?",
+        "Available sizes: " + sizesTxt + ". Choose by foot length — for example 24.4–25.0 cm is size 39. If you don't know your measurement, use the free foot scanner, or tell me your foot length in cm and I'll suggest a size. What's your foot length?"),
+        actions: [{ label: L.scanner, kind: "scanner" }, { label: L.size, kind: "size" }] };
+    }
+
+    /* 14) delivery charge */
+    if (has(t, ["delivery", "delivary", "charge", "chrg", "ডেলিভারি", "চার্জ", "pathate koto", "পাঠাতে কত"])) {
+      if (area) {
+        var td = totalText(chatCtx.qty || 1, area);
+        return { text: prefix + R(lang,
+          (area === "inside" ? "ঢাকার ভিতরে" : "ঢাকার বাইরে") + " ডেলিভারি চার্জ " + money(del[area], lang) + "। " +
+            (chatCtx.qty || 1) + " জোড়া বুটসহ সর্বমোট " + money(td.grand, lang) + "। ক্যাশ অন ডেলিভারি, আগে টাকা নয়। অর্ডার করবেন?",
+          (area === "inside" ? "Dhakar vitore" : "Dhakar baire") + " delivery charge " + money(del[area], lang) + ". " +
+            (chatCtx.qty || 1) + " jora boot-soho sorbomot " + money(td.grand, lang) + ". Cash on delivery, age taka noy. Order korben?",
+          "Delivery charge " + (area === "inside" ? "inside Dhaka" : "outside Dhaka") + " is " + money(del[area], lang) + ". Total for " +
+            (chatCtx.qty || 1) + " pair(s): " + money(td.grand, lang) + ". Cash on delivery, no advance. Would you like to order?"),
+          actions: orderActions() };
+      }
+      return { text: prefix + R(lang,
+        "ডেলিভারি চার্জ ঢাকার ভিতরে " + money(del.inside, lang) + ", ঢাকার বাইরে সারা বাংলাদেশে " + money(del.outside, lang) + "। যেমন ১ জোড়া বুট ঢাকার ভিতরে মোট " + money(totalText(1, "inside").grand, lang) + ", বাইরে মোট " + money(totalText(1, "outside").grand, lang) + "। আপনার ডেলিভারি কোথায় হবে?",
+        "Delivery charge dhakar vitore " + money(del.inside, lang) + ", dhakar baire sara Bangladesh-e " + money(del.outside, lang) + ". Jemon 1 jora boot dhakar vitore mot " + money(totalText(1, "inside").grand, lang) + ", baire mot " + money(totalText(1, "outside").grand, lang) + ". Apnar delivery kothay hobe?",
+        "Delivery is " + money(del.inside, lang) + " inside Dhaka and " + money(del.outside, lang) + " outside, anywhere in Bangladesh. One pair totals " + money(totalText(1, "inside").grand, lang) + " inside Dhaka and " + money(totalText(1, "outside").grand, lang) + " outside. Where will your delivery be?"),
+        actions: orderActions() };
+    }
+
+    /* 15) price */
+    if (has(t, ["dam", "price", "koto taka", "দাম", "কত টাকা"]) || t === "koto" || t === "কত") {
+      return { text: prefix + R(lang,
+        "লেডিস বুটটার দাম " + money(PRICE, lang) + " (আগে ছিল " + money(p.oldPrice, lang) + ", এখন " + offPct() + "% ছাড়)। রঙ " + p.colour + ", সাইজ " + sizeRangeText() + "। ক্যাশ অন ডেলিভারি। আপনার সাইজ কত? বললে ডেলিভারিসহ মোট হিসাবটা বলে দিই।",
+        "Ladies boot-tar dam " + money(PRICE, lang) + " (age chhilo " + money(p.oldPrice, lang) + ", ekhon " + offPct() + "% char). Rong " + p.colour + ", size " + sizeRangeText() + ". Cash on delivery. Apnar size koto? Bolle delivery-soho mot hisabta bole dii.",
+        "The ladies boot is " + money(PRICE, lang) + " (was " + money(p.oldPrice, lang) + ", now " + offPct() + "% off). Colour: " + p.colour + ", sizes " + sizeRangeText() + ". Cash on delivery. What's your size? I'll calculate the total with delivery."),
+        actions: [{ label: L.size, kind: "size" }] };
+    }
+
+    /* 16) stock */
+    if (has(t, ["stock", "available", "স্টক"])) {
+      return { text: prefix + R(lang,
+        p.inStock ? "হ্যাঁ, স্টকে আছে — সাইজ " + sizesTxt + "। আপনার কোন সাইজটা লাগবে?" : "দুঃখিত, এই মুহূর্তে স্টক শেষ। WhatsApp-এ জানালে আবার এলে খবর পাবেন।",
+        p.inStock ? "Ha, stock-e ache — size " + sizesTxt + ". Apnar kon size-ta lagbe?" : "Dukkhito, ei muhurte stock sesh. WhatsApp-e janale abar ele khobor paben.",
+        p.inStock ? "Yes, it's in stock — sizes " + sizesTxt + ". Which size do you need?" : "Sorry, it's out of stock right now. Message us on WhatsApp and we'll let you know when it's back."),
+        actions: p.inStock ? [{ label: L.size, kind: "size" }] : [{ label: L.waAsk, kind: "wa", href: waLink(raw) }] };
+    }
+
+    /* 17) payment method */
+    if (has(t, ["payment", "taka kivabe", "taka dibo", "pay korbo", "পেমেন্ট", "টাকা কীভাবে", "টাকা কিভাবে"])) {
+      return { text: prefix + R(lang,
+        "টাকা ডেলিভারির সময় দেবেন — ক্যাশ অন ডেলিভারি। প্রোডাক্ট হাতে পেয়ে মান যাচাই করে তারপর ডেলিভারি চার্জসহ সর্বমোট টাকা দিন। আগে কোনো টাকা পাঠাতে হবে না। অর্ডার করতে আপনার সাইজটা বলুন তো?",
+        "Taka delivery-r somoy deben — cash on delivery. Product hate peye man jachai kore tarpor delivery charge-soho sorbomot taka din. Age kono taka pathate hobe na. Order korte apnar size-ta bolun to?",
+        "You pay at delivery — cash on delivery. Check the product first, then pay the total including delivery charge. No advance payment. What's your size, so we can start the order?"),
+        actions: orderActions() };
+    }
+
+    /* 18) shop address — unknown */
+    if (has(t, ["address", "dokhan kothay", "dokan kothay", "location", "shop kothay", "ঠিকানা", "দোকান কোথায়", "লোকেশন"])) {
+      return unknownReply("দোকানের ঠিকানাটা আমার কাছে নিশ্চিতভাবে নেই, ভুল বলতে চাই না। অনলাইনে অর্ডার করলে সারা বাংলাদেশে ডেলিভারি পাবেন।",
+        "Dokhaner thikanata amar kache nishchit bhabe nai, bhul bolte chai na. Online-e order korle sara Bangladesh-e delivery paben.",
+        "I don't have the shop's address confirmed, and I don't want to guess. You can order online with delivery anywhere in Bangladesh.");
+    }
+
+    /* 19) urgency — fast contact, no date promise */
+    if (has(t, ["urgent", "joruri", "taratari", "ajkei", "জরুরি", "তাড়াতাড়ি", "আজকেই"])) {
+      return { text: prefix + R(lang,
+        "জরুরি হলে WhatsApp-এ (" + phoneDisplay() + ") মেসেজ দিন বা কল করুন — সরাসরি কথা বলে দ্রুত ব্যবস্থা করা যাবে। আমি ডেলিভারির তারিখ নিশ্চিত করে বলতে পারছি না, ভুল আশ্বাস দিতে চাই না। আপনার সাইজটা বললে অর্ডারের হিসাবটা এখনই সাজিয়ে দিচ্ছি।",
+        "Joruri hole WhatsApp-e (" + phoneDisplay() + ") message din ba call korun — sorasori kotha bole druto bebostha kora jabe. Ami delivery-r tarikh nishchit kore bolte parchi na, bhul ashwash dite chai na. Apnar size-ta bolle order-er hisabta ekhoni sajiye dicchi.",
+        "If it's urgent, please message or call on WhatsApp (" + phoneDisplay() + ") — speaking directly is the fastest way. I can't promise a delivery date and don't want to give false assurance. Tell me your size and I'll prepare your order total right away."),
+        actions: [{ label: L.wa, kind: "wa", href: waLink(raw) }, { label: L.call, kind: "call" }] };
+    }
+
+    /* 20) quality */
+    if (has(t, ["quality", "man kemon", "valo hobe to", "কোয়ালিটি", "মান কেমন", "ভালো হবে তো"])) {
+      return { text: prefix + R(lang,
+        "ছবিগুলো আমাদের আসল প্রোডাক্টেরই। আর সবচেয়ে বড় নিশ্চয়তা — ডেলিভারির সময় হাতে পেয়ে মান যাচাই করে তারপর টাকা দেবেন। কথার সাথে মিল না হলে রিটার্ন করা যাবে। আপনার সাইজ কত?",
+        "Chhobigulo amader asol product-eri. Ar sobcheye boro nishchoyota — delivery-r somoy hate peye man jachai kore tarpor taka deben. Kothar sathe mil na hole return kora jabe. Apnar size koto?",
+        "The photos are of our actual product. And the biggest assurance: you check the quality at delivery before paying. If it's not as described, you can return it. What's your size?"),
+        actions: [{ label: L.size, kind: "size" }] };
+    }
+
+    /* 20b) losing interest — polite close, no pressure */
+    if (has(t, ["lagbe na", "pore kinbo", "na thak", "ekhon na", "লাগবে না", "পরে কিনব", "এখন না", "না থাক"])) {
+      return { text: prefix + R(lang,
+        "ঠিক আছে, কোনো চাপ নেই। পরে দরকার হলে এখানেই জিজ্ঞেস করবেন, সাহায্য করব। ভালো থাকবেন।",
+        "Thik ache, kono chap nai. Pore dorkar hole ekhanei jiggesh korben, sahajjo korbo. Valo thakben.",
+        "That's completely fine, no pressure at all. If you need anything later, just ask here. Take care."),
+        actions: [] };
+    }
+
+
+    /* 21) how to order */
+    if (orderWords) {
+      if (askedSize && cfgSizes().indexOf(askedSize) > -1) { chatCtx.size = askedSize; syncPage(); }
+      var sizeLine = chatCtx.size
+        ? R(lang, "আপনার সাইজ " + chatCtx.size + " বেছে রাখলাম। ", "Apnar size " + chatCtx.size + " bechhe rakhlam. ", "I've noted your size " + chatCtx.size + ". ")
+        : R(lang, "প্রথমে সাইজটা বেছে নিন (" + sizeRangeText() + ")। ", "Prothome size-ta bechhe nin (" + sizeRangeText() + "). ", "First choose your size (" + sizeRangeText() + "). ");
+      return { text: prefix + sizeLine + R(lang,
+        "তারপর অর্ডার ফর্মে নাম, ফোন নম্বর ও ঠিকানা দিয়ে পাঠান, অথবা WhatsApp-এ পাঠিয়ে দিন। অর্ডার পাঠানোর পর আমরা ফোন করে নিশ্চিত করে নেব। টাকা ডেলিভারির সময় — আগে কোনো টাকা নয়। কোনভাবে অর্ডার করবেন, ফর্মে নাকি WhatsApp-এ?",
+        "Tarpor order form-e nam, phone number o thikana diye pathan, othoba WhatsApp-e pathiye din. Order pathanor por amra phone kore nishchit kore nebo. Taka delivery-r somoy — age kono taka noy. Konbhabe order korben, form-e naki WhatsApp-e?",
+        "Then send your name, phone number and address through the order form, or on WhatsApp. After you send it, we'll call to confirm. Payment is at delivery — no advance. How would you like to order, form or WhatsApp?"),
+        actions: orderActions() };
+    }
+
+    /* 22) greeting only */
+    if (greeted || has(t, ["hello", "hi", "hey", "হ্যালো"])) {
+      return { text: R(lang,
+        "ওয়ালাইকুম আসসালাম! Sole Fairy Step-এ স্বাগতম। লেডিস বুটটা নিয়ে যা জানতে চান জিজ্ঞেস করুন — দাম, সাইজ, ডেলিভারি সব বলে দিচ্ছি। কোনটা দিয়ে শুরু করব?",
+        "Walaikum assalam! Sole Fairy Step-e shagotom. Ladies boot-ta niye ja jante chan jiggesh korun — dam, size, delivery shob bole dicchi. Konta diye shuru korbo?",
+        "Hello! Welcome to Sole Fairy Step. Ask me anything about the ladies boot — price, sizes, delivery. What would you like to know first?"),
+        actions: [] };
+    }
+
+    /* 23) thanks / praise */
+    if (has(t, ["dhonnobad", "thanks", "thank", "sundor", "valo lag", "bhalo lag", "nice", "ধন্যবাদ", "সুন্দর", "ভালো লাগ"])) {
+      return { text: prefix + R(lang,
+        "আপনাকেও অনেক ধন্যবাদ! শুনে ভালো লাগল। সাইজ ঠিক করা থাকলে অর্ডারে সাহায্য করি? ক্যাশ অন ডেলিভারি, আগে টাকা নয়।",
+        "Apnakeo onek dhonnobad! Shune valo laglo. Size thik kora thakle order-e sahajjo kori? Cash on delivery, age taka noy.",
+        "Thank you so much! Glad to hear that. If you've picked your size, shall I help you order? It's cash on delivery, no advance."),
+        actions: orderActions() };
+    }
+
+    /* 24b) who runs the shop / website — answer as shop staff only */
+    if (has(t, ["ad" + "min", "malik", "owner", "developer", "manage", "website ke", "site ke",
+        "dokan ke chalay", "ke chalay", "মালিক", "অ্যাড" + "মিন", "ওয়েবসাইট কে", "পরিচালনা", "কে চালায়"])) {
+      return { text: prefix + R(lang,
+        "আমাদের টিমই দোকানটা দেখে। আমি আপনাকে বুটের দাম, সাইজ, ডেলিভারি বা অর্ডারে সাহায্য করতে পারি — কোনটা জানতে চান?",
+        "Amader team-i dokanta dekhe. Ami apnake boot-er dam, size, delivery ba order-e sahajjo korte pari — konta jante chan?",
+        "Our team looks after the shop. I can help you with the boot's price, sizes, delivery or ordering — what would you like to know?"),
+        actions: [{ label: L.size, kind: "size" }] };
+    }
+
+    /* 25) fallback — honest + options + WhatsApp */
+    var fq = R(lang, "আসসালামু আলাইকুম, আমার একটা প্রশ্ন ছিল: ", "Assalamu alaikum, amar ekta proshno chhilo: ", "Hello, I have a question: ") + raw;
+    return { text: prefix + R(lang,
+      "এটা আমি ঠিক বুঝতে পারিনি, ভুল উত্তর দিতে চাই না। দাম, সাইজ, ডেলিভারি চার্জ, ক্যাশ অন ডেলিভারি বা অর্ডারের নিয়ম — এসব জিজ্ঞেস করলে সাথে সাথে বলে দিচ্ছি। অন্য প্রশ্ন হলে WhatsApp-এ (" + phoneDisplay() + ") জিজ্ঞেস করুন, সরাসরি উত্তর পাবেন। কোনটা জানতে চান?",
+      "Eta ami thik bujhte parini, bhul uttor dite chai na. Dam, size, delivery charge, cash on delivery ba order-er niyom — esob jiggesh korle sathe sathe bole dicchi. Onno proshno hole WhatsApp-e (" + phoneDisplay() + ") jiggesh korun, sorasori uttor paben. Konta jante chan?",
+      "I didn't quite understand that, and I don't want to give a wrong answer. Ask me about price, sizes, delivery charge, cash on delivery or how to order — I'll answer right away. For anything else, please ask on WhatsApp (" + phoneDisplay() + "). What would you like to know?"),
+      actions: [{ label: L.waAsk, kind: "wa", href: waLink(fq) }] };
+  }
+
+  /* ---- chat UI ---- */
+  var chatPanel = $("chatPanel"), chatFab = $("chatFab"), chatMsgs = $("chatMsgs");
+  function scrollChat(){ chatMsgs.scrollTop = chatMsgs.scrollHeight; }
+  function addMsg(text, who){
+    var d = document.createElement("div");
+    d.className = "msg " + who;
+    d.textContent = text;
+    chatMsgs.appendChild(d);
+    scrollChat();
+    return d;
+  }
+  function addActions(actions){
+    if (!actions || !actions.length) return;
+    var wrap = document.createElement("div");
+    wrap.className = "msg-acts";
+    actions.forEach(function(a){
+      var el;
+      if (a.kind === "wa" || a.kind === "scanner" || a.kind === "call") {
+        el = document.createElement("a");
+        el.href = a.kind === "wa" ? a.href
+          : a.kind === "scanner" ? SHOP_CONFIG.scannerUrl : "tel:+" + WA;
+        if (a.kind !== "call") { el.target = "_blank"; el.rel = "noopener"; }
+        if (a.kind === "wa") el.className = "act-wa";
+      } else {
+        el = document.createElement("button");
+        el.type = "button";
+        el.addEventListener("click", function(){
+          closeChat();
+          var target = a.kind === "order" ? "order" : a.kind === "track" ? "track" : "size-guide";
+          document.getElementById(target).scrollIntoView({ behavior: "smooth", block: a.kind === "size" ? "center" : "start" });
+          if (a.kind === "order") setTimeout(function(){ $("inName").focus({ preventScroll: true }); }, 650);
+        });
+      }
+      el.textContent = a.label;
+      wrap.appendChild(el);
+    });
+    chatMsgs.appendChild(wrap);
+    scrollChat();
+  }
+  function botSay(reply){
+    var typing = document.createElement("div");
+    typing.className = "msg bot typing";
+    typing.setAttribute("aria-hidden", "true");
+    typing.innerHTML = "<i></i><i></i><i></i>";
+    chatMsgs.appendChild(typing);
+    scrollChat();
+    setTimeout(function(){
+      typing.remove();
+      addMsg(reply.text, "bot");
+      addActions(reply.actions);
+    }, 650);
+  }
+  function sendChat(text){
+    var msg = (text || "").trim();
+    if (!msg) return;
+    addMsg(msg, "user");
+    botSay(agentReply(msg));
+  }
+  function openChat(){
+    chatPanel.classList.add("open");
+    chatFab.style.display = "none";
+    chatFab.setAttribute("aria-expanded", "true");
+    if (!chatCtx.opened) {
+      chatCtx.opened = true;
+      var g = SHOP_CONFIG.agent.greeting;
+      botSay({ text: g || ("আসসালামু আলাইকুম! Sole Fairy Step-এ স্বাগতম। লেডিস বুটের দাম " + fmt(PRICE) +
+        ", সাইজ " + sizeRangeText() + ", সারা বাংলাদেশে ক্যাশ অন ডেলিভারি। যা জানতে চান জিজ্ঞেস করুন — বাংলায় বা Banglish-এ লিখলেও বুঝব।"),
+        actions: [] });
+    }
+    if (window.innerWidth > 720) $("chatText").focus({ preventScroll: true });
+    scrollChat();
+  }
+  function closeChat(){
+    chatPanel.classList.remove("open");
+    chatFab.style.display = "";
+    chatFab.setAttribute("aria-expanded", "false");
+    chatFab.focus({ preventScroll: true });
+  }
+  chatFab.addEventListener("click", openChat);
+  $("chatClose").addEventListener("click", closeChat);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-open-chat]"), function(a){
+    a.addEventListener("click", function(e){ e.preventDefault(); openChat(); });
+  });
+  $("chatForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var v = $("chatText").value;
+    $("chatText").value = "";
+    sendChat(v);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#chatChips button"), function(b){
+    b.addEventListener("click", function(){ sendChat(b.textContent); });
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && chatPanel.classList.contains("open")) closeChat();
+  });
+
+  /* ============================================================
+     config.json — optional shop settings file; when it exists,
+     shop + agent use those values. Absent -> embedded
+     SHOP_CONFIG above. No SQL anywhere.
+     ============================================================ */
+  function applyConfig(cfg){
+    if (!cfg || typeof cfg !== "object") return;
+    var old = {
+      price: SHOP_CONFIG.product.price, oldPrice: SHOP_CONFIG.product.oldPrice,
+      inside: SHOP_CONFIG.delivery.inside, outside: SHOP_CONFIG.delivery.outside,
+      colour: SHOP_CONFIG.product.colour, range: sizeRangeText(),
+      phone: phoneDisplay(), off: offPct()
+    };
+    if (cfg.whatsapp) { SHOP_CONFIG.whatsapp = String(cfg.whatsapp).replace(/\D/g, ""); WA = SHOP_CONFIG.whatsapp; }
+    if (cfg.scannerUrl) SHOP_CONFIG.scannerUrl = cfg.scannerUrl;
+    if (cfg.delivery) {
+      if (cfg.delivery.inside != null) SHOP_CONFIG.delivery.inside = +cfg.delivery.inside;
+      if (cfg.delivery.outside != null) SHOP_CONFIG.delivery.outside = +cfg.delivery.outside;
+    }
+    if (cfg.product) {
+      var cp = cfg.product, p = SHOP_CONFIG.product;
+      if (cp.name) p.name = cp.name;
+      if (cp.colour) p.colour = cp.colour;
+      if (cp.price != null) p.price = +cp.price;
+      if (cp.oldPrice != null) p.oldPrice = +cp.oldPrice;
+      if (cp.inStock != null) p.inStock = !!cp.inStock;
+      if (Array.isArray(cp.sizes) && cp.sizes.length) p.sizes = cp.sizes.map(Number);
+      if (Array.isArray(cp.sizeGuide) && cp.sizeGuide.length) p.sizeGuide = cp.sizeGuide;
+      PRICE = p.price;
+    }
+    if (cfg.agent) {
+      if (cfg.agent.greeting != null) SHOP_CONFIG.agent.greeting = cfg.agent.greeting;
+      if (cfg.agent.allowDiscount != null) SHOP_CONFIG.agent.allowDiscount = !!cfg.agent.allowDiscount;
+      if (cfg.agent.discountNote != null) SHOP_CONFIG.agent.discountNote = cfg.agent.discountNote;
+    }
+    state.charge = SHOP_CONFIG.delivery[state.area];
+    /* size buttons + guide table from config */
+    ["sizes", "qvSizes"].forEach(function(id){
+      $(id).innerHTML = cfgSizes().map(function(s){
+        return "<button type='button' data-size='" + s + "' role='radio' aria-checked='false'>" + s + "</button>";
+      }).join("");
+    });
+    bindSizeButtons();
+    if (state.size && cfgSizes().indexOf(parseInt(state.size, 10)) === -1) state.size = null;
+    if (state.size) setSize(state.size);
+    var guide = SHOP_CONFIG.product.sizeGuide;
+    if (guide && guide.length) {
+      var tbl = document.querySelector("#sizeTable table");
+      if (tbl) {
+        tbl.innerHTML = "<thead><tr><th>সাইজ</th>" + guide.map(function(g){ return "<th>" + g.size + "</th>"; }).join("") +
+          "</tr></thead><tbody><tr><td>পায়ের দৈর্ঘ্য (সেমি)</td>" +
+          guide.map(function(g){ return "<td>" + g.min.toFixed(1) + "–" + g.max.toFixed(1) + "</td>"; }).join("") + "</tr></tbody>";
+      }
+    }
+    /* delivery toggle charges + labels */
+    Array.prototype.forEach.call(document.querySelectorAll("[data-area-toggle] button"), function(b){
+      var a = b.getAttribute("data-area"), charge = SHOP_CONFIG.delivery[a];
+      b.setAttribute("data-charge", charge);
+      var small = b.querySelector("small");
+      if (small) small.textContent = (small.textContent.indexOf("ডেলিভারি") > -1 ? "ডেলিভারি চার্জ " : "চার্জ ") + fmt(charge);
+    });
+    /* links: WhatsApp / call / scanner */
+    Array.prototype.forEach.call(document.querySelectorAll("a[href^='https://wa.me/']"), function(a){
+      a.href = a.href.replace(/wa\.me\/\d+/, "wa.me/" + WA);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("a[href^='tel:']"), function(a){
+      a.href = "tel:+" + WA;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("a[href*='sole-fairy-step.workers.dev']"), function(a){
+      a.href = SHOP_CONFIG.scannerUrl;
+    });
+    /* stock badges */
+    var stockTxt = SHOP_CONFIG.product.inStock ? "স্টকে আছে" : "স্টক শেষ";
+    Array.prototype.forEach.call(document.querySelectorAll(".badge-stock"), function(el){ el.textContent = stockTxt; });
+    Array.prototype.forEach.call(document.querySelectorAll(".stock-line"), function(el){ el.textContent = "● " + stockTxt; });
+    /* prose numbers that came from the old config */
+    var pairs = [
+      [fmt(old.oldPrice), fmt(SHOP_CONFIG.product.oldPrice)],
+      [fmt(old.price + old.inside), fmt(PRICE + SHOP_CONFIG.delivery.inside)],
+      [fmt(old.price + old.outside), fmt(PRICE + SHOP_CONFIG.delivery.outside)],
+      [fmt(old.price), fmt(PRICE)],
+      [fmt(old.inside), fmt(SHOP_CONFIG.delivery.inside)],
+      [fmt(old.outside), fmt(SHOP_CONFIG.delivery.outside)],
+      [old.off + "%", offPct() + "%"],
+      [old.range, sizeRangeText()],
+      [old.colour, SHOP_CONFIG.product.colour],
+      [old.phone, phoneDisplay()]
+    ].filter(function(pr){ return pr[0] !== pr[1]; });
+    if (pairs.length) {
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode: function(node){
+          var tag = node.parentNode && node.parentNode.nodeName;
+          return (tag === "SCRIPT" || tag === "STYLE") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      var nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function(node){
+        var v = node.nodeValue, orig = v;
+        pairs.forEach(function(pr){ v = v.split(pr[0]).join(pr[1]); });
+        if (v !== orig) node.nodeValue = v;
+      });
+    }
+    if (cfg.announcement) {
+      var ann = [cfg.announcement].concat(items);
+      var halfAnn = ann.concat(ann).map(function(tx){ return "<span></span>"; }).join("");
+      $("tickerTrack").innerHTML = halfAnn + halfAnn;
+      Array.prototype.forEach.call($("tickerTrack").querySelectorAll("span"), function(sp, i){
+        sp.textContent = ann.concat(ann, ann, ann)[i] + " ✦";
+      });
+    }
+    render();
+  }
+  if (window.fetch) {
+    fetch("config.json", { cache: "no-store" })
+      .then(function(r){ if (!r.ok) throw new Error("no config"); return r.json(); })
+      .then(applyConfig)
+      .catch(function(){ /* no settings file: embedded config stays */ });
   }
 
   render();
